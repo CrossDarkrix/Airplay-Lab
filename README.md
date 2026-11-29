@@ -1,51 +1,52 @@
 # Airplay-Lab
 
-iPhone / iPad / Mac の画面ミラーリングと音声を、Windows・Mac・Android で受信するためのセットです。
-自作の Go 製 AirPlay 受信機「GoAirPlay」を土台に、映像ミラーリング（AirPlay Mirroring）の受信まで広げた実験プロジェクトです。
-受信機とプレイヤーの名前は MirrorLab です。
+A set of tools for receiving AirPlay screen mirroring and audio from an iPhone / iPad / Mac on Windows, macOS, and Android.
+This is an experimental project that extends GoAirPlay — my own AirPlay receiver written in Go — from audio-only reception to screen mirroring (AirPlay Mirroring).
+The receiver and player are called MirrorLab.
 
-## 含まれるもの
+Japanese version: [README_ja.md](README_ja.md)
 
-| 対象 | 内容 |
+## What's included
+
+| Platform | Contents |
 |---|---|
-| Windows (x64) | 受信機 `airplay.exe` + 一体型プレイヤー `MirrorLab-Player.exe` |
-| macOS (Apple Silicon) | 受信機 `MirrorLab-Mac` + 一体型プレイヤー `MirrorLab-Player` |
-| Android（受信） | GoAirPlay アプリ v1.1.25（日本語/英語 UI） |
-| Android（送信） | AirPlay Cast v0.2.2（日本語/英語 UI） |
+| Windows (x64) | Receiver `airplay.exe` + integrated player `MirrorLab-Player.exe` |
+| macOS (Apple Silicon) | Receiver `MirrorLab-Mac` + integrated player `MirrorLab-Player` |
+| Android (receiver) | GoAirPlay app v1.1.25 (Japanese/English UI) |
+| Android (sender) | AirPlay Cast v0.2.2 (Japanese/English UI) |
 
-## 使い方
+## Usage
 
 ### Windows
 
-1. `Airplay-x64-windows.zip` を展開し、同じフォルダで `airplay.exe` を起動します。
-2. iPhone / iPad / Mac の画面ミラーリング先に受信機の名前が出ます。ミラーリングを始めると `MirrorLab-Player.exe` が自動で開き、映像と音声を再生します。
-3. 新しい exe は Windows ファイアウォールに受信を止められることがあります。その場合は管理者として一度実行してください。
+1. Extract `Airplay-x64-windows.zip` and run `airplay.exe` in the same folder.
+2. The receiver's name appears as a Screen Mirroring / AirPlay destination on your iPhone / iPad / Mac. When mirroring starts, `MirrorLab-Player.exe` opens automatically and plays the video and audio.
+3. A brand-new exe may have its inbound traffic blocked by Windows Firewall. If the receiver does not show up, run it once as administrator.
 
 ### macOS (Apple Silicon)
 
-1. `Airplay-Apple-Silicon-Mac.zip` を展開し、`Airplay-Apple-Silicon-M1` フォルダの中で受信機を実行します。
+1. Extract `Airplay-Apple-Silicon-Mac.zip` and run the receiver inside the `Airplay-Apple-Silicon-M1` folder.
 
    `./MirrorLab-Mac -name MacGo -port 7002`
 
-2. ポート 7000 は Mac 純正の AirPlay 受信、7001 は Shairport-Sync と競合するため、7002 を使います。
-3. `MirrorLab-Player` は受信機と同じフォルダに置いてください。ミラーリング開始時に自動で起動します。
+2. Port 7000 is used by the Mac's built-in AirPlay receiver and 7001 conflicts with Shairport-Sync, so use 7002.
+3. Keep `MirrorLab-Player` in the same folder as the receiver. It starts automatically when mirroring begins.
 
 ### Android
 
-APK をインストールします。受信用が GoAirPlay、送信用が AirPlay Cast です。
+Install the APKs: GoAirPlay is the receiver app, AirPlay Cast is the sender app.
 
-## 動作確認
+## Verified
 
-- 送信側: iPhone 8 Plus (iOS 16.7.10)、Mac (Apple Silicon)
-- 映像: H.264 ミラーリング / 音声: AAC-ELD
+- Senders: iPhone 8 Plus (iOS 16.7.10), Mac (Apple Silicon)
+- Video: H.264 mirroring / Audio: AAC-ELD
 
-## 送信の試作について
+## About the sender prototype
 
-受信機バイナリには `send` サブコマンド（GoAirPlay Sender）の試作も含まれます。
-対応する AirPlay 受信機へ音声を送る実験実装で、UCRT への AirPlay 送信移植（Kotlin 版）と、Android 送信アプリ「AirPlay Cast」の土台になりました。
+The receiver binary also includes a prototype `send` subcommand (GoAirPlay Sender), an experimental implementation that sends audio to AirPlay receivers. It became the basis for the AirPlay sending port in UCRT (Kotlin) and for the Android sender app "AirPlay Cast".
 
-## ライセンス
+## License
 
-- 受信機・プレイヤー本体: MIT License（GoAirPlay と同じ）
-- Windows 版プレイヤーには Fraunhofer FDK AAC Codec Library（AAC-ELD デコード用、無改造でリンク）が含まれます。ライセンス全文は同梱の `FDK-AAC-LICENSE.txt` を参照してください。ソースコードは https://github.com/mstorsjo/fdk-aac から入手できます。
-- プロトコルの調査では UxPlay / doubletake の公開ソースを資料として参照しましたが、コードの流用はしていません。
+- Receiver and players: MIT License (same as GoAirPlay)
+- The Windows player links the Fraunhofer FDK AAC Codec Library (for AAC-ELD decoding, linked unmodified). See the bundled `FDK-AAC-LICENSE.txt` for the full license text. The source code is available at https://github.com/mstorsjo/fdk-aac
+- The public sources of UxPlay / doubletake were consulted as references for protocol research; no code was reused.
