@@ -10,8 +10,8 @@ iPhone / iPad / Mac の画面ミラーリングと音声を、Windows・Mac・An
 |---|---|
 | Windows (x64) | 受信機 `airplay.exe` + 一体型プレイヤー `MirrorLab-Player.exe` |
 | macOS (Apple Silicon) | 受信機 `MirrorLab-Mac` + 一体型プレイヤー `MirrorLab-Player` |
-| Android（受信） | GoAirPlay アプリ v1.1.24 |
-| Android（送信） | AirPlay Cast v0.2.1 |
+| Android（受信） | GoAirPlay アプリ v1.1.25（日本語/英語 UI） |
+| Android（送信） | AirPlay Cast v0.2.2（日本語/英語 UI） |
 
 ## 使い方
 
