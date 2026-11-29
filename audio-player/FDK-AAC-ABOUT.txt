@@ -1,0 +1,13 @@
+About the FDK AAC codec in MirrorLab-Player.exe / MirrorLab-Audio.exe
+
+The Windows builds of MirrorLab-Player and MirrorLab-Audio include the
+Fraunhofer FDK AAC Codec Library for Android (AAC-ELD decoding),
+linked in unmodified form.
+
+The complete license text is in FDK-AAC-LICENSE.txt next to this file.
+
+The complete source code of the FDK AAC Codec is available free of
+charge from the upstream project:
+  https://github.com/mstorsjo/fdk-aac
+No modifications were made to the codec itself; it is only linked
+into the executables above.
