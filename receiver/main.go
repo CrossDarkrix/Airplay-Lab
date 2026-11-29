@@ -58,6 +58,10 @@ var raopTXT []string
 var airplayTXT []string
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "send" {
+		runSender(os.Args[2:])
+		return
+	}
 	flag.Parse()
 	if *exitParent {
 		// The Android app shell owns this process. If the shell

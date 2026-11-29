@@ -39,6 +39,11 @@ APK をインストールします。受信用が GoAirPlay、送信用が AirPl
 - 送信側: iPhone 8 Plus (iOS 16.7.10)、Mac (Apple Silicon)
 - 映像: H.264 ミラーリング / 音声: AAC-ELD
 
+## 送信の試作について
+
+受信機バイナリには `send` サブコマンド（GoAirPlay Sender）の試作も含まれます。
+対応する AirPlay 受信機へ音声を送る実験実装で、UCRT への AirPlay 送信移植（Kotlin 版）と、Android 送信アプリ「AirPlay Cast」の土台になりました。
+
 ## ライセンス
 
 - 受信機・プレイヤー本体: MIT License（GoAirPlay と同じ）
